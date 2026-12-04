@@ -121,5 +121,18 @@ $ring = Round-Rect 52 52 152 152 24
 $g.DrawPath((New-Object System.Drawing.Pen (Color '#E53935'), 28), $ring)
 Save-Small $c.Bmp "$root\src\InlineObject\icon.png"
 
+# --- Grade de Sprites: tabuleiro 3x3 alternando duas cores ---
+$c = New-Canvas
+$g = $c.G
+$cell = 70
+for ($r = 0; $r -lt 3; $r++) {
+    for ($k = 0; $k -lt 3; $k++) {
+        $hex = if ((($r + $k) % 2) -eq 0) { '#26A69A' } else { '#FFCA28' }
+        $g.FillRectangle((New-Object System.Drawing.SolidBrush (Color $hex)), (23 + $k * $cell), (23 + $r * $cell), $cell, $cell)
+    }
+}
+$g.DrawRectangle((New-Object System.Drawing.Pen (Color '#37474F'), 10), 23, 23, ($cell * 3), ($cell * 3))
+Save-Small $c.Bmp "$root\src\SpriteGrid\icon.png"
+
 Write-Host 'Ícones gerados.'
 

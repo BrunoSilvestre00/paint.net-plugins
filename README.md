@@ -10,8 +10,11 @@ Plugins de efeito para o [Paint.NET](https://www.getpaint.net/) 5.x (.NET 11).
 | **Inclinação** | **Skew** | Efeitos → Distorção (*Effects → Distort*) | Inclina (cisalhamento/skew) o conteúdo da seleção com uma roleta de ângulo, na horizontal ou na vertical. |
 | **Rotação** | **Rotate** | Efeitos → Distorção (*Effects → Distort*) | Rotaciona o conteúdo da seleção com uma roleta de ângulo, em torno do centro do objeto ou da seleção. |
 | **ShapeFit** | **ShapeFit** | Efeitos → Distorção (*Effects → Distort*) | "Liquify automático": deforma o objeto da camada para preencher a forma da seleção. Sem janela, aplica direto. |
+| **Inline Object** | **Inline Object** | Efeitos → Objeto (*Effects → Object*) | Desenha uma borda **interna** na área selecionada (o contrário do Outline Object), com cor, espessura, antialias e blur; a cor padrão é a primária do Paint.NET. Prévia em tempo real. |
+| **Grade de Sprites** | **SpriteGrid** | Efeitos → Objeto (*Effects → Object*) | Divide a seleção (ou a imagem) em linhas x colunas e pinta as células em xadrez com a cor primária e a secundária, com transparência. Ajuda a ver o espaço de cada sprite numa sprite sheet. |
+| **Liquify** | **Liquify** | Efeitos → Distorção (*Effects → Distort*) | Ferramenta de deformação (Forward Warp). Código de terceiros (MIT), veja a seção de créditos abaixo. |
 
-> The plugins are named in Portuguese inside Paint.NET; the English names above are for reference (and match the DLL names: `ContourErosion.dll`, `Skew.dll`, `Rotate.dll`, `ShapeFit.dll`).
+> The plugins are named in Portuguese inside Paint.NET; the English names above are for reference (and match the DLL names: `ContourErosion.dll`, `Skew.dll`, `Rotate.dll`, `ShapeFit.dll`, `InlineObject.dll`, `SpriteGrid.dll`, `Liquify.dll`).
 
 ### Erosão de Contorno (Contour Erosion)
 
@@ -51,6 +54,20 @@ Como a camada atual está vazia, o ShapeFit pega o objeto da **camada mais próx
 **Se o objeto estiver na própria camada atual**, ele é usado de lá, mas o que estiver fora da seleção fica como estava: um efeito do Paint.NET só escreve dentro da seleção. Para ficar só com o resultado, depois de aplicar use `Ctrl+I` (inverter seleção) e `Delete`.
 
 Como funciona: alinha o objeto à seleção pelos momentos (centro, escala e eixos) e depois registra as duas silhuetas com um warp não-rígido de baixa distorção, feito em campos de distância com sinal, da escala grossa para a fina, com relaxamento ARAP (penaliza esticar e cisalhar, não girar). O código do algoritmo é puro (`src/ShapeFit/ShapeRegistration.cs`) e tem testes em `src/ShapeFit.Tests`.
+
+### Inline Object
+
+Borda interna da área selecionada: **Espessura (px)**, **Cor** (padrão: cor primária atual), **Antialias** e **Raio de blur**. A prévia é calculada por blocos, em tempo real. Limitação: partes da seleção mais finas que ~4 px podem perder a borda.
+
+### Grade de Sprites (SpriteGrid)
+
+- **Linhas** e **Colunas**: de 1 a 1000 (padrão 1).
+- **Transparência (%)**: de 0 a 100 (padrão 50).
+
+A grade ocupa a caixa da seleção (ou a imagem toda, sem seleção); a primeira célula usa a cor primária e as seguintes alternam com a secundária. O efeito **substitui** os pixels da seleção, então use numa camada limpa.
+## Créditos
+
+O **Liquify** vem de [Liquify do pyrochild plugin pack](https://github.com/bsneeze/pdn-pyrochild-plugin-pack) (Zach Walker, licença MIT, texto em src/pdn-liquify/LICENSE), portado para .NET 11 / Paint.NET 5.2.
 
 ## Instalação (usar o plugin)
 
