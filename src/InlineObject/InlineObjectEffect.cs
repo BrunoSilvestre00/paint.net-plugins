@@ -13,7 +13,7 @@ namespace InlineObject;
 
 public sealed class InlineObjectInfo : IPluginSupportInfo
 {
-    public string DisplayName => "Inline Object";
+    public string DisplayName => "Contorno Interno";
     public string Author => "Bruno";
     public string Copyright => "Bruno";
     public Version Version => new Version(1, 1, 0, 0);
@@ -51,7 +51,7 @@ public sealed class InlineObjectEffect : PropertyBasedBitmapEffect
     private SizeInt32 imageSize;
 
     public InlineObjectEffect()
-        : base("Inline Object", ResourceIcon.Load(typeof(InlineObjectEffect).Assembly), SubMenu,
+        : base("Contorno Interno", ResourceIcon.Load(typeof(InlineObjectEffect).Assembly), SubMenu,
                BitmapEffectOptions.Create() with { IsConfigurable = true })
     {
     }

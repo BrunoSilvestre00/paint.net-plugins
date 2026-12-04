@@ -134,5 +134,29 @@ for ($r = 0; $r -lt 3; $r++) {
 $g.DrawRectangle((New-Object System.Drawing.Pen (Color '#37474F'), 10), 23, 23, ($cell * 3), ($cell * 3))
 Save-Small $c.Bmp "$root\src\SpriteGrid\icon.png"
 
+# --- Animation Preview: tira de 3 quadros com um triângulo de "play" ---
+$c = New-Canvas
+$g = $c.G
+$cols3 = '#FFB74D', '#4FC3F7', '#81C784'
+for ($k = 0; $k -lt 3; $k++) {
+    $g.FillRectangle((New-Object System.Drawing.SolidBrush (Color $cols3[$k])), (14 + $k * 76), 48, 72, 100)
+    $g.DrawRectangle((New-Object System.Drawing.Pen (Color '#37474F'), 8), (14 + $k * 76), 48, 72, 100)
+}
+$play = @(
+    (New-Object System.Drawing.PointF 88, 168),
+    (New-Object System.Drawing.PointF 88, 244),
+    (New-Object System.Drawing.PointF 150, 206)
+)
+$g.FillPolygon((New-Object System.Drawing.SolidBrush (Color '#37474F')), $play)
+Save-Small $c.Bmp "$root\src\AnimationPreview\icon.png"
+
+# --- Contorno Externo: forma escura com borda colorida por FORA ---
+$c = New-Canvas
+$g = $c.G
+$g.FillEllipse((New-Object System.Drawing.SolidBrush (Color '#FF7043')), 12, 12, 232, 232)
+$g.FillEllipse((New-Object System.Drawing.SolidBrush (Color '#ECEFF1')), 52, 52, 152, 152)
+$g.DrawEllipse((New-Object System.Drawing.Pen (Color '#90A4AE'), 8), 52, 52, 152, 152)
+Save-Small $c.Bmp "$root\src\OutlineObject\icon.png"
+
 Write-Host 'Ícones gerados.'
 

@@ -34,7 +34,7 @@ public sealed class SpriteGridEffect : PropertyBasedBitmapEffect
     private ColorBgra32 primary = ColorBgra32.FromBgra(0, 0, 0, 255), secondary = ColorBgra32.FromBgra(255, 255, 255, 255);
 
     public SpriteGridEffect()
-        : base("Grade de Sprites", ResourceIcon.Load(typeof(SpriteGridEffect).Assembly), "Objeto",
+        : base("Grade de Sprites", ResourceIcon.Load(typeof(SpriteGridEffect).Assembly), "Visualizar",
                BitmapEffectOptions.Create() with { IsConfigurable = true })
     {
     }

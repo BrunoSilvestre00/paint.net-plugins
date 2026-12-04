@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OutlineObject</AssemblyName>
+    <RootNamespace>OutlineObject</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="icon.png" LogicalName="icon.png" />
+    <Compile Include="..\Shared\Shared.cs" Link="Shared.cs" />
+    <!-- A matemática da banda é a mesma do Inline Object: só muda de que lado do contorno ela fica. -->
+    <Compile Include="..\InlineObject\BandMath.cs" Link="BandMath.cs" />
+    <Compile Include="..\InlineObject\EdgeDistance.cs" Link="EdgeDistance.cs" />
+    <Compile Include="..\ContourErosion\SdfMath.cs" Link="SdfMath.cs" />
+  </ItemGroup>
+</Project>
