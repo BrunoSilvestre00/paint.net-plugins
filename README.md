@@ -9,6 +9,7 @@ Plugins de efeito para o [Paint.NET](https://www.getpaint.net/) 5.x (.NET 11).
 | **Erosão de Contorno** | **Contour Erosion** | Efeitos → Objeto (*Effects → Object*) | Recua o contorno de uma forma N pixels para dentro (erosão morfológica do canal alfa), com borda seca ou com blur. |
 | **Inclinação** | **Skew** | Efeitos → Distorção (*Effects → Distort*) | Inclina (cisalhamento/skew) o conteúdo da seleção com uma roleta de ângulo, na horizontal ou na vertical. |
 | **Rotação** | **Rotate** | Efeitos → Distorção (*Effects → Distort*) | Rotaciona o conteúdo da seleção com uma roleta de ângulo, em torno do centro do objeto ou da seleção. |
+| **Curvar** | **Curve** | Efeitos → Distorção (*Effects → Distort*) | Curva o objeto em arco de círculo (bom para texto): a largura passa a ocupar um arco de N graus e cada letra gira junto, sem esticar. |
 | **ShapeFit** | **ShapeFit** | Efeitos → Distorção (*Effects → Distort*) | "Liquify automático": deforma o objeto da camada para preencher a forma da seleção. Sem janela, aplica direto. |
 | **Contorno Interno** | **Inline Object** | Efeitos → Objeto (*Effects → Object*) | Desenha uma borda **interna** na área selecionada (o contrário do Outline Object), com cor, espessura, antialias e blur; a cor padrão é a primária do Paint.NET. Prévia em tempo real. |
 | **Grade de Sprites** | **SpriteGrid** | Efeitos → Visualizar (*Effects → View*) | Divide a seleção (ou a imagem) em linhas x colunas e pinta as células em xadrez com a cor primária e a secundária, com transparência. Ajuda a ver o espaço de cada sprite numa sprite sheet. |
@@ -16,7 +17,7 @@ Plugins de efeito para o [Paint.NET](https://www.getpaint.net/) 5.x (.NET 11).
 | **Animation Preview** | **Animation Preview** | Efeitos → Visualizar (*Effects → View*) | Corta a imagem em colunas x linhas e toca os quadros numa janela, com intervalo em ms, zoom e botão para salvar GIF animado. |
 | **Liquify** | **Liquify** | Efeitos → Distorção (*Effects → Distort*) | Ferramenta de deformação (Forward Warp). Código de terceiros (MIT), veja a seção de créditos abaixo. |
 
-> The plugins are named in Portuguese inside Paint.NET; the English names above are for reference (and match the DLL names: `ContourErosion.dll`, `Skew.dll`, `Rotate.dll`, `ShapeFit.dll`, `InlineObject.dll`, `SpriteGrid.dll`, `Liquify.dll`, `OutlineObject.dll`, `AnimationPreview.dll`).
+> The plugins are named in Portuguese inside Paint.NET; the English names above are for reference (and match the DLL names: `ContourErosion.dll`, `Skew.dll`, `Rotate.dll`, `ShapeFit.dll`, `InlineObject.dll`, `SpriteGrid.dll`, `Liquify.dll`, `OutlineObject.dll`, `AnimationPreview.dll`, `Curve.dll`).
 
 ### Erosão de Contorno (Contour Erosion)
 
@@ -66,7 +67,7 @@ Borda interna da área selecionada: **Espessura (px)**, **Cor** (padrão: cor pr
 - **Linhas** e **Colunas**: de 1 a 1000 (padrão 1).
 - **Transparência (%)**: de 0 a 100 (padrão 50).
 
-A grade ocupa a caixa da seleção (ou a imagem toda, sem seleção); a primeira célula usa a cor primária e as seguintes alternam com a secundária. O efeito **substitui** os pixels da seleção, então use numa camada limpa.
+Se a área não divide certinho em linhas x colunas, um aviso aparece depois do OK (o efeito é aplicado mesmo assim). A grade ocupa a caixa da seleção (ou a imagem toda, sem seleção); a primeira célula usa a cor primária e as seguintes alternam com a secundária. O efeito **substitui** os pixels da seleção, então use numa camada limpa.
 ### Contorno Externo (Outline Object)
 
 Borda por fora do objeto da camada, desenhada atrás dele: **Espessura (px)**, **Cor** (padrão: cor primária atual), **Suavizar bordas** e **Desfoque**. Funciona sobre a transparência da camada, então precisa de espaço transparente em volta do objeto (um efeito só escreve dentro da seleção). Escrito do zero, com as mesmas opções do Outline Object do BoltBait; só não usa código dele.
@@ -74,6 +75,12 @@ Borda por fora do objeto da camada, desenhada atrás dele: **Espessura (px)**, *
 ### Animation Preview
 
 Não altera a imagem: abre uma janela que corta a seleção (ou a camada) em **colunas x linhas** e toca os quadros em loop, da esquerda para a direita e de cima para baixo. Na lateral: colunas, linhas, intervalo entre quadros (ms), zoom (ou ajustar à janela) e pausar. **Salvar GIF** grava um GIF animado em loop (paleta de até 255 cores, transparência só opaca ou total, atraso em centésimos de segundo). Aplicar o efeito de novo com a janela aberta só troca a imagem dela.
+### Curvar (Curve)
+
+- **Curvatura**: de -360° a 360° (padrão 90°). Positivo faz um arco "∩" (as pontas descem), negativo faz "∪". Com 0° não muda nada.
+- **Eixo do arco**: *Centro do objeto* (caixa dos pixels visíveis, bom para texto com margem) ou *Centro da seleção*.
+- A largura do objeto ocupa o arco e o comprimento da linha de centro é preservado; cada letra gira junto com o arco.
+- Ao curvar, o objeto ocupa mais altura. Como um efeito só escreve dentro da seleção, selecione uma área maior que o objeto, com folga em cima e embaixo.
 ## Créditos
 
 O **Liquify** vem de [Liquify do pyrochild plugin pack](https://github.com/bsneeze/pdn-pyrochild-plugin-pack) (Zach Walker, licença MIT, texto em src/pdn-liquify/LICENSE), portado para .NET 11 / Paint.NET 5.2.

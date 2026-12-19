@@ -158,5 +158,17 @@ $g.FillEllipse((New-Object System.Drawing.SolidBrush (Color '#ECEFF1')), 52, 52,
 $g.DrawEllipse((New-Object System.Drawing.Pen (Color '#90A4AE'), 8), 52, 52, 152, 152)
 Save-Small $c.Bmp "$root\src\OutlineObject\icon.png"
 
+# --- Curvar: texto em arco (barras que acompanham um arco) ---
+$c = New-Canvas
+$g = $c.G
+$pen = New-Object System.Drawing.Pen (Color '#6A1B9A'), 26
+$pen.StartCap = 'Round'; $pen.EndCap = 'Round'
+$g.DrawArc($pen, 24, 70, 208, 208, 200, 140)
+$pen2 = New-Object System.Drawing.Pen (Color '#AB47BC'), 26
+$pen2.StartCap = 'Round'; $pen2.EndCap = 'Round'
+$g.DrawArc($pen2, 24, 118, 208, 208, 200, 140)
+$g.FillEllipse((New-Object System.Drawing.SolidBrush (Color '#6A1B9A')), 112, 24, 32, 32)
+Save-Small $c.Bmp "$root\src\Curve\icon.png"
+
 Write-Host 'Ícones gerados.'
 
